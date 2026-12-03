@@ -51,6 +51,7 @@ h2 small{font-weight:500;color:var(--mut);font-size:13px}
 .bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;border-radius:999px}
 .meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.meta .val{font-size:14px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .mods{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
 .mod .row{font-size:13px}.mod .row b{font-variant-numeric:tabular-nums}
 .mod .bar{height:10px}.mod .bar i{background:var(--pri)}
@@ -143,9 +144,9 @@ function card(c) {
     <div class="row"><span class="num">Contrato ${esc(c.numero)}</span><span class="chip c-${c.tom}">${esc(c.chip)}</span></div>
     <span class="obj">${esc(c.objetoF)}</span>
     <span class="sub">${esc(c.contratadoF)}</span>
-    <span class="sub">${esc(c.modF)} · ${esc(c.edital)}</span>
+    <span class="sub">${esc(c.modF)} · ${esc(c.edital)} · ${c.aditivo ? 'Com aditivo' : 'Sem aditivo'}</span>
     <div class="bar" aria-hidden="true"><i style="width:${c.pct}%;background:${barColor(c)}"></i></div>
-    <div class="meta"><span>${br(c.inicio)} a ${br(c.fim)}</span><span>${c.aditivo ? 'Com aditivo' : 'Sem aditivo'}</span></div>
+    <div class="meta"><span>${br(c.inicio)} a ${br(c.fim)}</span><span class="val">${brl(c.valor)}</span></div>
   </button>`;
 }
 
