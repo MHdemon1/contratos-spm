@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A2377">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Contratos SPM">
+<title>Contratos SPM/SE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: painel de serviço público, sóbrio, direto, legível no celular
+   IDEA: um "livro de contratos" de bolso — cada contrato é uma ficha com régua de vigência
+   PICTURE: a régua de vigência (barra de tempo decorrido) e as faixas de vencimento
+   COLOUR and TYPE: roxo institucional #4A2377 dominante, branco, vermelho/âmbar só para prazo; Inter
+   LAYOUT: app de uma coluna, cabeçalho roxo, abas fixas no rodapé, ficha em painel deslizante */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F4F9,#141018);--card:light-dark(#FFFFFF,#1F1926);--line:light-dark(#E6E1EC,#342B3E);
+--ink:light-dark(#1E1A24,#F1ECF6);--mut:light-dark(#5E5768,#B6ABC2);--pri:#4A2377;--priTx:light-dark(#4A2377,#CDB5EE);
+--soft:light-dark(#F4EEFB,#2B2136);--red:light-dark(#B42318,#FF8A80);--redBg:light-dark(#FEF3F2,#3A1715);
+--amb:light-dark(#93370D,#FDB022);--ambBg:light-dark(#FFFAEB,#36270C);--grn:light-dark(#067647,#6CE9A6);--grnBg:light-dark(#ECFDF3,#0F2E1E)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.app{max-width:560px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+header{background:var(--pri);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:5}
+header .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600}
+header h1{margin:4px 0 2px;font-size:26px;line-height:1.1}
+header .upd{font-size:13px;opacity:.92}
+main{flex:1;padding:16px 16px calc(96px + env(safe-area-inset-bottom))}
+section{margin-bottom:22px}
+h2{font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:baseline}
+h2 small{font-weight:500;color:var(--mut);font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:44px}
+.tile b{display:block;font-size:28px;line-height:1.1}
+.tile span{font-size:13px;color:var(--mut)}
+.tile.red{background:var(--redBg);border-color:transparent}.tile.red b,.tile.red span{color:var(--red)}
+.tile.amb{background:var(--ambBg);border-color:transparent}.tile.amb b,.tile.amb span{color:var(--amb)}
+.tile.pri{background:var(--soft);border-color:transparent}.tile.pri b,.tile.pri span{color:var(--priTx)}
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:5px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.card:focus-visible,.tile:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8B5CF6;outline-offset:2px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.num{font-size:12px;font-weight:600;color:var(--mut)}
+.obj{font-size:15px;font-weight:600;line-height:1.3}
+.sub{font-size:13px;color:var(--mut)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.c-red{background:var(--redBg);color:var(--red)}.c-amb{background:var(--ambBg);color:var(--amb)}.c-grn{background:var(--grnBg);color:var(--grn)}.c-mut{background:var(--soft);color:var(--mut)}
+.bar{height:6px;border-radius:999px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:999px}
+.meta{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.mods{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mod .row{font-size:13px}.mod .row b{font-variant-numeric:tabular-nums}
+.mod .bar{height:10px}.mod .bar i{background:var(--pri)}
+:root[data-theme=dark] .mod .bar i{background:#9B6FD6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .mod .bar i{background:#9B6FD6}}
+.tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:46px}
+.search input{border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:none;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--priTx);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+select{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:0 10px;width:100%}
+.count{font-size:12px;color:var(--mut)}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mut);font-size:14px;text-align:center}
+.ev{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.tag{flex:none;width:76px;text-align:center;font-size:11px;font-weight:700;padding:4px 0;border-radius:8px;height:fit-content}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px 8px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;justify-content:center;color:var(--mut);text-decoration:none;font-size:12px;font-weight:500}
+nav.tabs a[aria-current=page]{color:var(--priTx);font-weight:700}
+.sheet{position:fixed;inset:0;z-index:10;display:none;background:rgba(20,10,30,.45)}
+.sheet.open{display:flex;align-items:flex-end;justify-content:center}
+.panel{background:var(--bg);width:100%;max-width:560px;max-height:92dvh;overflow-y:auto;border-radius:20px 20px 0 0;padding:0 0 calc(24px + env(safe-area-inset-bottom))}
+.panel .ph{background:var(--pri);color:#fff;padding:14px 18px 18px;border-radius:20px 20px 0 0;position:sticky;top:0}
+.panel .ph button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;height:40px;padding:0 14px;font:inherit;font-weight:600;cursor:pointer}
+.panel .ph h3{margin:10px 0 4px;font-size:20px;line-height:1.25}
+.panel .body{padding:16px;display:flex;flex-direction:column;gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.box h4{margin:0;font-size:15px}
+.kv{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:500}
+.alert{background:var(--redBg);color:var(--red);border-radius:10px;padding:10px;font-size:13px}
+.link{color:var(--priTx);font-weight:600}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+details summary{cursor:pointer;font-weight:600;color:var(--priTx)}
+.note{font-size:12px;color:var(--mut)}
+@media(prefers-reduced-motion:no-preference){.sheet.open .panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="top"><span>SPM · Governo de Sergipe</span><span id="hdrCount"></span></div>
+    <h1 id="hdrTitle">Painel</h1>
+    <div class="upd" id="upd">Carregando dados…</div>
+  </header>
+  <main id="main"></main>
+</div>
+<nav class="tabs" aria-label="Navegação principal">
+  <a href="#painel" data-v="painel"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Painel</a>
+  <a href="#contratos" data-v="contratos"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h6"/></svg>Contratos</a>
+  <a href="#alertas" data-v="alertas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Alertas</a>
+</nav>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="panel" id="panel"></div></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap = (s) => String(s || '').toLowerCase().replace(/(^|[\s(\-\/])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+const frase = (s) => { const t = String(s || '').toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const pd = (iso) => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const br = (iso) => iso ? iso.split('-').reverse().join('/') : '—';
+const hoje = (() => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); })();
+const dias = (iso) => Math.round((pd(iso) - hoje) / 86400000);
+const brl = (v) => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+
+let C = [], H = { eventos: [] }, META = {};
+const st = { view: 'painel', q: '', sit: store.get('spm.sit', 'VIGENTE'), mod: '', faixas: store.get('spm.faixas', [90, 60, 30, 15]) };
+
+function prep(c, i) {
+  const vig = c.situacao === 'VIGENTE';
+  const d = c.fim ? dias(c.fim) : null;
+  const tot = c.inicio && c.fim ? (pd(c.fim) - pd(c.inicio)) : 0;
+  const pct = tot > 0 ? Math.max(0, Math.min(100, Math.round((hoje - pd(c.inicio)) / tot * 100))) : 0;
+  let chip, tom;
+  if (!vig) { chip = cap(c.situacao); tom = 'mut'; }
+  else if (d < 0) { chip = 'Vencido há ' + (-d) + ' dias'; tom = 'red'; }
+  else if (d <= 30) { chip = d === 0 ? 'Vence hoje' : 'Vence em ' + d + (d === 1 ? ' dia' : ' dias'); tom = 'red'; }
+  else if (d <= 90) { chip = 'Vence em ' + d + ' dias'; tom = 'amb'; }
+  else { chip = 'Vigente · ' + d + ' dias'; tom = 'grn'; }
+  const aditivo = !!(c.aditivoRef || c.termoAditivo);
+  return { ...c, id: i, vig, d, pct, chip, tom, aditivo, contratadoF: cap(c.contratado), objetoF: frase(c.objeto), modF: frase(c.modalidade) };
+}
+const barColor = (c) => c.tom === 'red' ? 'var(--red)' : c.tom === 'amb' ? 'var(--amb)' : c.tom === 'grn' ? '#6B3FA0' : 'var(--mut)';
+
+function card(c) {
+  return `<button class="card" data-id="${c.id}" type="button">
+    <div class="row"><span class="num">Contrato ${esc(c.numero)}</span><span class="chip c-${c.tom}">${esc(c.chip)}</span></div>
+    <span class="obj">${esc(c.objetoF)}</span>
+    <span class="sub">${esc(c.contratadoF)}</span>
+    <span class="sub">${esc(c.modF)} · ${esc(c.edital)}</span>
+    <div class="bar" aria-hidden="true"><i style="width:${c.pct}%;background:${barColor(c)}"></i></div>
+    <div class="meta"><span>${br(c.inicio)} a ${br(c.fim)}</span><span>${c.aditivo ? 'Com aditivo' : 'Sem aditivo'}</span></div>
+  </button>`;
+}
+
+function pendencias() {
+  const p = [];
+  C.filter((c) => c.vig).forEach((c) => {
+    if (c.d < 0) p.push([c, 'Vigente no site, mas a vigência terminou em ' + br(c.fim)]);
+    if (!c.fiscal) p.push([c, 'Sem fiscal designado no site']);
+    else if (!c.substituto) p.push([c, 'Sem fiscal substituto designado']);
+  });
+  return p;
+}
+
+function painel() {
+  const vig = C.filter((c) => c.vig);
+  const v90 = vig.filter((c) => c.d <= 90).sort((a, b) => a.d - b.d);
+  const v30 = vig.filter((c) => c.d <= 30);
+  const ad = vig.filter((c) => c.aditivo);
+  const pen = pendencias();
+  const prox = [...vig].sort((a, b) => a.d - b.d).slice(0, 4);
+  const mods = {};
+  vig.forEach((c) => { mods[c.modF] = (mods[c.modF] || 0) + 1; });
+  const mx = Math.max(1, ...Object.values(mods));
+  return `<section><div class="tiles">
+      <button class="tile" type="button" data-go="VIGENTE"><b>${vig.length}</b><span>Contratos vigentes</span></button>
+      <button class="tile ${v30.length ? 'red' : 'amb'}" type="button" data-go="alertas"><b>${v90.length}</b><span>Vencem em até 90 dias${v30.length ? ' (' + v30.length + ' em 30)' : ''}</span></button>
+      <button class="tile pri" type="button" data-go="ADITIVO"><b>${ad.length}</b><span>Vigentes com aditivo</span></button>
+      <button class="tile ${pen.length ? 'red' : ''}" type="button" data-go="pend"><b>${pen.length}</b><span>Pendências de fiscalização</span></button>
+    </div></section>
+    <section><h2>Próximos vencimentos <small>vigentes</small></h2><div class="list">${prox.map(card).join('') || '<div class="empty">Nenhum contrato vigente.</div>'}</div></section>
+    <section id="pend"><h2>Atenção <small>${pen.length} ${pen.length === 1 ? 'item' : 'itens'}</small></h2>
+      ${pen.length ? `<div class="box">${pen.map(([c, t]) => `<button class="card" style="border:0;padding:6px 0" type="button" data-id="${c.id}"><span class="num">Contrato ${esc(c.numero)} · ${esc(c.contratadoF)}</span><span class="obj" style="font-size:14px">${esc(t)}</span></button>`).join('')}</div>` : '<div class="empty">Nenhuma pendência nos contratos vigentes.</div>'}</section>
+    <section><h2>Por modalidade <small>contratos vigentes</small></h2><div class="mods">
+      ${Object.entries(mods).sort((a, b) => b[1] - a[1]).map(([m, n]) => `<div class="mod"><div class="row"><span>${esc(m)}</span><b>${n}</b></div><div class="bar"><i style="width:${n / mx * 100}%"></i></div></div>`).join('')}
+    </div></section>
+    <details><summary>Instalar no celular</summary>
+      <p><b>iPhone (Safari):</b> toque em Compartilhar e depois em “Adicionar à Tela de Início”.</p>
+      <p><b>Android (Chrome):</b> toque no menu ⋮ e depois em “Adicionar à tela inicial”.</p>
+      <p class="note">O ícone abre este painel, que é atualizado toda segunda-feira com os dados do ComprasNet.SE.</p>
+    </details>`;
+}
+
+function lista() {
+  const mods = [...new Set(C.map((c) => c.modF))].sort();
+  const q = st.q.trim().toLowerCase();
+  let L = C.filter((c) => st.sit === 'TODOS' || (st.sit === 'ADITIVO' ? c.aditivo : c.situacao === st.sit));
+  if (st.mod) L = L.filter((c) => c.modF === st.mod);
+  if (q) L = L.filter((c) => [c.numero, c.objeto, c.contratado, c.fiscal, c.substituto, c.edital, c.modalidade].join(' ').toLowerCase().includes(q));
+  L.sort((a, b) => (b.vig - a.vig) || (a.vig ? a.d - b.d : (b.fim || '').localeCompare(a.fim || '')));
+  const sits = [['VIGENTE', 'Vigentes'], ['ADITIVO', 'Com aditivo'], ['ENCERRADO', 'Encerrados'], ['RESCINDIDO', 'Rescindidos'], ['TODOS', 'Todos']];
+  return `<div class="tools">
+      <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar</span>
+        <input id="q" type="search" placeholder="Nº, objeto, empresa ou fiscal" value="${esc(st.q)}" autocomplete="off"></label>
+      <div class="chips" role="group" aria-label="Situação">${sits.map(([k, l]) => `<button type="button" data-sit="${k}" aria-pressed="${st.sit === k}">${l}</button>`).join('')}</div>
+      <label><span class="note">Modalidade</span><select id="mod"><option value="">Todas as modalidades</option>${mods.map((m) => `<option ${m === st.mod ? 'selected' : ''}>${esc(m)}</option>`).join('')}</select></label>
+      <span class="count">${L.length} ${L.length === 1 ? 'contrato' : 'contratos'}</span>
+    </div>
+    <div class="list">${L.map(card).join('') || '<div class="empty">Nenhum contrato com esses filtros.</div>'}</div>`;
+}
+
+const TAGS = { novo: ['Novo', 'c-grn'], removido: ['Removido', 'c-mut'], situacao: ['Situação', 'c-amb'], prorrogacao: ['Prorrogação', 'c-grn'], vigencia: ['Vigência', 'c-amb'], aditivo: ['Aditivo', 'c-mut'], fiscal: ['Fiscal', 'c-mut'], substituto: ['Substituto', 'c-mut'], modalidade: ['Modalidade', 'c-mut'], valor: ['Valor', 'c-mut'] };
+function alertas() {
+  const fx = st.faixas;
+  const lim = fx.length ? Math.max(...fx) : -1;
+  const V = C.filter((c) => c.vig && c.d <= lim).sort((a, b) => a.d - b.d);
+  const ev = [...(H.eventos || [])].sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+  const porData = {};
+  ev.forEach((e) => { (porData[e.data] = porData[e.data] || []).push(e); });
+  return `<section><div class="box"><h4>Avisar antes do vencimento</h4>
+      <div class="chips" role="group" aria-label="Faixas de aviso">${[90, 60, 30, 15].map((d) => `<button type="button" data-fx="${d}" aria-pressed="${fx.includes(d)}">${d} dias</button>`).join('')}</div>
+      <span class="note">Faixas guardadas neste aparelho. A lista abaixo mostra os vigentes dentro da maior faixa marcada.</span></div></section>
+    <section><h2>Vencendo <small>${V.length} ${V.length === 1 ? 'contrato' : 'contratos'}</small></h2>
+      <div class="list">${V.map(card).join('') || '<div class="empty">Nenhum contrato vigente dentro das faixas marcadas.</div>'}</div></section>
+    <section><h2>Mudanças registradas <small>verificação semanal</small></h2>
+      ${ev.length ? Object.entries(porData).map(([d, es]) => `<div class="box"><h4>Semana de ${br(d)}</h4>${es.map((e) => { const t = TAGS[e.tipo] || [e.tipo, 'c-mut']; return `<div class="ev"><span class="tag chip ${t[1]}">${esc(t[0])}</span><div><div class="obj" style="font-size:14px">Contrato ${esc(e.numero)} · ${esc(cap(e.contratado))}</div><div class="sub">${esc(e.descricao)}</div></div></div>`; }).join('')}</div>`).join('') : '<div class="empty">Ainda não há mudanças registradas. A comparação com o site acontece toda segunda-feira às 14h.</div>'}
+    </section>`;
+}
+
+function detalhe(id) {
+  const c = C[id]; if (!c) return;
+  $('#panel').innerHTML = `<div class="ph"><button type="button" id="fechar">Fechar</button>
+      <div class="num" style="color:#fff;margin-top:10px">Contrato ${esc(c.numero)} · ${esc(cap(c.situacao))}</div>
+      <h3 id="shTitle">${esc(c.objetoF)}</h3><div style="font-size:13px">${esc(c.contratadoF)}</div></div>
+    <div class="body">
+      <div class="box"><div class="row"><h4>Vigência</h4><span class="chip c-${c.tom}">${esc(c.chip)}</span></div>
+        <div class="bar" style="height:8px"><i style="width:${c.pct}%;background:${barColor(c)}"></i></div>
+        <div class="row" style="font-size:13px"><span>Início<br><b>${br(c.inicio)}</b></span><span style="text-align:right">Término<br><b>${br(c.fim)}</b></span></div>
+        ${c.vig && c.d >= 0 && c.d <= 90 && !c.aditivo ? '<div class="alert">Nenhum termo aditivo registrado no site para este contrato.</div>' : ''}</div>
+      <div class="box"><h4>Contratação</h4><dl class="kv">
+        <dt>Modalidade</dt><dd>${esc(c.modF)}</dd><dt>Processo</dt><dd>${esc(c.edital)}</dd>
+        <dt>Valor total</dt><dd>${brl(c.valor)}</dd><dt>Situação</dt><dd>${esc(cap(c.situacao))}</dd></dl></div>
+      <div class="box"><h4>Aditivos e prorrogações</h4>
+        <p style="margin:0;font-size:14px">${c.aditivoRef ? 'Referência de aditivo no site: <b>nº ' + esc(c.aditivoRef) + '</b>.' : 'Nenhuma referência de aditivo no site.'} ${c.termoAditivo ? 'Há termo aditivo anexado.' : ''}</p></div>
+      <div class="box"><h4>Gestão e fiscalização</h4><dl class="kv">
+        <dt>${c.funcao === 'GESTOR' ? 'Gestor(a)' : 'Fiscal'}</dt><dd>${esc(cap(c.fiscal) || 'Não designado no site')}</dd>
+        <dt>Substituto(a)</dt><dd>${esc(cap(c.substituto) || 'Não designado no site')}</dd></dl></div>
+      <p class="note">Fonte: ComprasNet.SE, coletado em ${esc(META.quando)}. <a class="link" href="https://comprasnet.se.gov.br/v2/contratos.aspx">Abrir o ComprasNet.SE</a></p>
+    </div>`;
+  $('#sheet').classList.add('open');
+  $('#fechar').focus();
+}
+function fechar() { $('#sheet').classList.remove('open'); }
+
+const TIT = { painel: 'Painel', contratos: 'Contratos', alertas: 'Alertas' };
+function go(v) {
+  st.view = TIT[v] ? v : 'painel';
+  try { if (location.hash !== '#' + st.view) history.replaceState(null, '', '#' + st.view); } catch (er) {}
+  fechar(); render(); try { window.scrollTo(0, 0); } catch (er) {}
+}
+function render() {
+  const v = TIT[st.view] ? st.view : 'painel';
+  $('#hdrTitle').textContent = TIT[v];
+  document.querySelectorAll('nav.tabs a').forEach((a) => { if (a.dataset.v === v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  $('#main').innerHTML = v === 'painel' ? painel() : v === 'contratos' ? lista() : alertas();
+}
+
+document.addEventListener('click', (e) => {
+  const nv = e.target.closest('nav.tabs a[data-v]');
+  if (nv) { e.preventDefault(); return go(nv.dataset.v); }
+  const t = e.target.closest('[data-id],[data-sit],[data-fx],[data-go],#fechar');
+  if (!t) { if (e.target.id === 'sheet') fechar(); return; }
+  if (t.id === 'fechar') return fechar();
+  if (t.dataset.id) return detalhe(+t.dataset.id);
+  if (t.dataset.sit) { st.sit = t.dataset.sit; store.set('spm.sit', st.sit); return render(); }
+  if (t.dataset.fx) { const d = +t.dataset.fx; st.faixas = st.faixas.includes(d) ? st.faixas.filter((x) => x !== d) : [...st.faixas, d]; store.set('spm.faixas', st.faixas); return render(); }
+  if (t.dataset.go) {
+    const g = t.dataset.go;
+    if (g === 'alertas') return go('alertas');
+    if (g === 'pend') { document.getElementById('pend')?.scrollIntoView({ behavior: 'smooth' }); return; }
+    st.sit = g; st.mod = ''; st.q = ''; store.set('spm.sit', g);
+    return go('contratos');
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'q') { st.q = e.target.value; const pos = e.target.selectionStart; render(); const q = $('#q'); q.focus(); try { q.setSelectionRange(pos, pos); } catch (er) {} }
+});
+document.addEventListener('change', (e) => { if (e.target.id === 'mod') { st.mod = e.target.value; render(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fechar(); });
+window.addEventListener('hashchange', () => { const v = (location.hash || '').slice(1); if (TIT[v] && v !== st.view) go(v); });
+try { const v0 = (location.hash || '').slice(1); if (TIT[v0]) st.view = v0; } catch (er) {}
+
+(async () => {
+  try {
+    const base = window.__REMOTE || '';
+    const get = (f) => fetch(base + f + (base ? '?t=' + Date.now() : ''), { cache: 'no-store' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    let d, h, offline = false;
+    try {
+      if (!base && window.__DATA) throw new Error('embutido');
+      [d, h] = await Promise.all([get('data.json'), get('historico.json').catch(() => ({ eventos: [] }))]);
+    } catch (e) {
+      if (!window.__DATA) throw e;
+      d = window.__DATA; h = window.__HIST || { eventos: [] }; offline = !!base;
+    }
+    META.offline = offline;
+    H = h || { eventos: [] };
+    C = (d.contratos || []).map(prep);
+    const dt = new Date(d.coletadoEm);
+    META.quando = isNaN(dt) ? '—' : dt.toLocaleDateString('pt-BR') + ' às ' + dt.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+    $('#upd').textContent = (META.offline ? 'Sem conexão · dados salvos de ' : 'Atualizado em ') + META.quando + ' · Fonte: ComprasNet.SE';
+    $('#hdrCount').textContent = C.length + ' contratos';
+    render();
+  } catch (err) {
+    $('#upd').textContent = 'Não foi possível carregar os dados.';
+    $('#main').innerHTML = '<div class="empty">Os dados dos contratos não carregaram. Verifique a conexão e abra o app de novo.</div>';
+  }
+})();
+}
+</script>
+</body>
+</html>
